@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengumuman Kelulusan SDIT Multazam Lunang 2026</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6f9;margin:0}
+.container{max-width:700px;margin:40px auto;background:#fff;padding:30px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.1);text-align:center}
+h1{color:#0b5}
+input,button{padding:12px;width:80%;max-width:350px;margin:8px}
+button{background:#0b5;color:#fff;border:none;border-radius:6px;cursor:pointer}
+#hasil{margin-top:20px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>SDIT MULTAZAM LUNANG</h1>
+<h2>Pengumuman Kelulusan Tahun 2026</h2>
+<p>Masukkan NISN untuk melihat hasil kelulusan.</p>
+
+<input type="text" id="nisn" placeholder="Masukkan NISN">
+<br>
+<button onclick="cekKelulusan()">Cek Kelulusan</button>
+
+<div id="hasil"></div>
+</div>
+
+<script>
+let dataSiswa=[];
+
+fetch('data_siswa.csv')
+.then(response=>response.text())
+.then(text=>{
+ const rows=text.trim().split('\n');
+ const headers=rows[0].split(',');
+ for(let i=1;i<rows.length;i++){
+   const cols=rows[i].split(',');
+   let obj={};
+   headers.forEach((h,index)=>obj[h.trim()]=cols[index]?.trim());
+   dataSiswa.push(obj);
+ }
+});
+
+function cekKelulusan(){
+ const nisn=document.getElementById('nisn').value.trim();
+ const siswa=dataSiswa.find(s=>s.NISN===nisn);
+
+ if(siswa){
+   document.getElementById('hasil').innerHTML=`
+   <h3>${siswa.Nama}</h3>
+   <p><b>NISN:</b> ${siswa.NISN}</p>
+   <p><b>Status:</b> ${siswa.Status}</p>
+   `;
+ }else{
+   document.getElementById('hasil').innerHTML='<p>Data tidak ditemukan.</p>';
+ }
+}
+</script>
+</body>
+</html>
